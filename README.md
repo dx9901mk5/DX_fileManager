@@ -39,11 +39,13 @@
 - **APK installation via Shizuku**: batch install directly from the Play edition context menu. Since v1.2.6, `DX_Helper` asks for one confirmation before installing.
 - **Installed apps list & APK backup/share**: unlocks the "Apps" category in the Play edition, plus a standalone "App Backup & Share" screen inside `DX_Helper` (Split APKs `.apks` supported).
 - **Self-update**: checks GitHub for new `DX_Helper` versions.
+- **Small-window probe (v1.2.7+)**: generates a text report of the device's window settings to help add freeform / pop-up window support for more brands.
 
 ---
 
 ## 更新說明 / Changelog
 
+- **v1.2.7**：新增「小視窗參數檢測」。透過 Shizuku 讀取裝置的視窗設定並產生文字報告，協助 DX檔案管理器 支援更多品牌的「開新小視窗」。不讀取帳號、檔案或已安裝 App 清單，報告不會自動上傳，由使用者自行分享給開發者。 / Adds a small-window parameter probe; no personal data, nothing uploaded automatically.
 - **v1.2.6（安全性更新，建議立即更新 / security update）**：
   - 檔案存取介面改為同時驗證呼叫端的套件名稱與簽章憑證。
   - 透過 Shizuku 安裝 APK 前新增確認畫面，防止其他 App 未經同意觸發安裝。
