@@ -1,4 +1,36 @@
-# DX輔助助手 (`DX_Helper`)
+# DX檔案管理器 / DX File Manager
+
+**DX檔案管理器正式版已在 Google Play 上架！** 專為平板、摺疊機與桌面模式設計：常駐根目錄＋兩個檔案分區並排、跨分區拖放複製、多開小視窗、雲端／網路硬碟掛載成資料夾。
+
+**DX File Manager is now live on Google Play.** A file manager built for tablets, foldables and desktop mode: pinned root panel + two file panes, drag & drop between panes, floating windows, and cloud / network storage mounted as folders.
+
+### 👉 [從 Google Play 下載 / Get it on Google Play](https://play.google.com/store/apps/details?id=com.dx9901mk5.filemanager)
+
+免費下載，7 天全功能試用，之後一次買斷，無訂閱、無廣告。支援 Android 10 以上，介面提供繁體中文、簡體中文、英文、日文。
+Free download with a 7-day full-feature trial, then a one-time purchase. No subscription, no ads. Android 10+.
+
+### 影片展示 / Demo videos
+
+| 三分區與多開小視窗（30 秒） | 多指選取拖曳複製、拖到桌面變捷徑（40 秒） |
+|---|---|
+| [![DX File Manager demo](https://img.youtube.com/vi/BkRb7mNBHTE/hqdefault.jpg)](https://youtu.be/BkRb7mNBHTE) | [![Multi-finger select & drag to home screen](https://img.youtube.com/vi/dIQPCKW1QKU/hqdefault.jpg)](https://youtu.be/dIQPCKW1QKU) |
+| Pinned root + dual panes, floating windows | Multi-finger select, drag & drop copy, drag to home screen shortcut |
+
+### 截圖 / Screenshots
+
+| 常駐根目錄＋兩個分區 / Pinned root + two panes | 雲端／網路掛載 / Cloud & network mounts | 浮動小視窗 / Floating window |
+|---|---|---|
+| ![Three-pane layout](images/01_three_pane.jpg) | ![Cloud mounts](images/02_cloud_mounts.jpg) | ![Floating window](images/03_floating_window.jpg) |
+
+### 主要特色 / Highlights
+- **常駐根目錄＋0／1／2 分區**：左邊固定根目錄與分類，右邊兩個檔案分區並排，手機上自動收合切換。 / Pinned root panel plus two file panes; panes collapse on phones.
+- **多指選取與拖放**：長按後不放手滑動即可圈選，另一根手指點選加入更多檔案，拖到另一個分區選擇複製或移動。 / Long-press and slide to sweep-select, tap more files with a second finger, drag to the other pane to copy or move.
+- **多開小視窗**：平板、摺疊機、桌面模式可同時開多個小視窗；把資料夾從小視窗拖到桌面即可建立捷徑。 / Multiple floating windows; drag a folder onto the home screen to create a shortcut.
+- **雲端與網路硬碟**：Google 雲端硬碟、OneDrive、Dropbox、Box、pCloud、SMB、FTP、SFTP、WebDAV、Nextcloud 等。 / Google Drive, OneDrive, Dropbox, Box, pCloud, SMB, FTP, SFTP, WebDAV, Nextcloud and more.
+
+---
+
+## DX輔助助手 (`DX_Helper`)
 
 **這是「DX檔案管理器」App 透過 Shizuku 運作的輔助 APK。** 需搭配 Google Play 版 DX檔案管理器使用。
 
@@ -10,13 +42,13 @@
 
 ---
 
-## 下載 / Download
+## 下載 DX_Helper / Download DX_Helper
 
 前往 [GitHub Releases](https://github.com/dx9901mk5/DX_fileManager/releases/latest) 下載 **`DX_Helper-v<version>-release.apk`**（固定簽名，可直接覆蓋更新）。
 
 ---
 
-## 用途說明
+## DX_Helper 用途說明
 
 ### 為什麼需要 `DX_Helper`？
 受限於 Google Play 商店政策規範，Play 版主程式不請求 `REQUEST_INSTALL_PACKAGES`（安裝未知應用）與 `QUERY_ALL_PACKAGES`（查詢所有已安裝套件）等敏感權限。因此我們將進階系統功能抽離為專屬外掛 **`DX_Helper`**（會驗證呼叫端 App 的簽章），由 GitHub 獨立提供，**完全不影響 Play 版合規性**。
@@ -55,15 +87,9 @@
 
 ---
 
-## 參加 DX檔案管理器 Google Play 封閉測試 / Join Closed Testing
+## 下載 DX檔案管理器 / Get DX File Manager
 
-1. **步驟 1｜加入測試人員 Google 群組 / Join the tester group**  
-   👉 [https://groups.google.com/g/dx-file-manager-testers](https://groups.google.com/g/dx-file-manager-testers)  
-   （請使用與手機 Play 商店相同的 Google 帳號 / use the same Google account as your Play Store）
-2. **步驟 2｜成為測試人員 / Opt in**  
-   👉 [https://play.google.com/apps/testing/com.dx9901mk5.filemanager](https://play.google.com/apps/testing/com.dx9901mk5.filemanager)
-3. **步驟 3｜從 Google Play 安裝 / Install from Google Play**  
-   👉 [https://play.google.com/store/apps/details?id=com.dx9901mk5.filemanager](https://play.google.com/store/apps/details?id=com.dx9901mk5.filemanager)
+👉 [https://play.google.com/store/apps/details?id=com.dx9901mk5.filemanager](https://play.google.com/store/apps/details?id=com.dx9901mk5.filemanager)
 
 ---
 
