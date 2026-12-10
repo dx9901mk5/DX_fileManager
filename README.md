@@ -75,6 +75,7 @@ Free download with a 7-day full-feature trial (local file management, `DX_Helper
 
 ## 更新說明 / Changelog
 
+- **v1.2.8**：開啟 R8 程式碼最佳化與資源精簡（APK 由 `41.0 MB` 縮減至 **`2.15 MB`**）並補強無邊框透明系統列相容性。 / Enabled R8 optimization & resource shrinking (`41.0 MB` → **`2.15 MB`**) and improved edge-to-edge system bar compatibility.
 - **v1.2.7**：新增「小視窗參數檢測」。透過 Shizuku 讀取裝置的視窗設定並產生文字報告，協助 DX檔案管理器 支援更多品牌的「開新小視窗」。不讀取帳號、檔案或已安裝 App 清單，報告不會自動上傳，由使用者自行分享給開發者。 / Adds an optional window-mode parameter diagnostic report via Shizuku; reads no personal data and never uploads automatically.
 - **v1.2.6（安全性更新，建議立即更新 / security update）**：
   - 檔案存取介面改為同時驗證呼叫端的套件名稱與簽章憑證。 / Verifies both caller package name and signing certificate.
