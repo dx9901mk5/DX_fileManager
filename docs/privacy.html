@@ -3,23 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy - DX File Manager</title>
+  <title>Privacy Policy / 隱私權政策 - DX File Manager</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.7; background: #0b0b0b; color: #f5f5f5; }
     h1, h2 { color: #ffc83d; }
     a { color: #ffd566; }
+    hr { border: 0; border-top: 1px solid #333; margin: 36px 0; }
+    code { background: #1e1e1e; padding: 2px 5px; border-radius: 4px; }
   </style>
 </head>
 <body>
+  <h1>隱私權政策 — DX檔案管理器（DX File Manager）</h1>
+  <p>最後更新日期：2026-12-28</p>
+
+  <h2>1. 資料運作與使用原則</h2>
+  <p>DX檔案管理器主要於您的裝置本機執行檔案管理功能。當您主動連結 Google 雲端硬碟（Google Drive）等雲端儲存服務時，本應用程式僅會請求必要的 OAuth 2.0 授權，用於在應用程式內依您的操作列出、上傳、下載、複製、移動、重新命名或刪除檔案。</p>
+
+  <h2>2. 試用期驗證與防濫用機制（僅限 Google Play 版）</h2>
+  <p>為防止透過解除安裝重裝或清除應用程式資料重複計算 7 天免費試用期，<strong>Google Play 版（<code>com.dx9901mk5.filemanager</code>）</strong>會於本機將 Android 裝置識別碼（<code>ANDROID_ID</code>）加鹽計算為不可逆的 SHA-256 雜湊值，並透過 <strong>Firebase 匿名登入（Firebase Anonymous Authentication，免登入 Google 帳號）</strong>與 <strong>Firebase App Check（Google Play Integrity API）</strong>，僅將該雜湊值與伺服器產生的首次啟動時間戳（<code>firstLaunchAt</code>）經由 HTTPS/TLS 加密傳輸並儲存於 Google Cloud Firestore。</p>
+  <p>上述機制<strong>不會</strong>收集、傳送或儲存您的原始 <code>ANDROID_ID</code>、Google 帳號、電子郵件、姓名、IMEI、硬體序號、檔案清單或檔案內容。該筆雜湊資料僅用於應用程式功能、安全性與防止詐欺（驗證試用期資格），絕不用於廣告或跨應用程式追蹤，亦不會分享給第三方作行銷用途。</p>
+  <p><strong>GitHub／<code>full</code> 版（<code>com.dx9901mk5.filemanager.github</code>）與輔助外掛 <code>DX_Helper</code></strong> 不包含 Firebase SDK，<strong>完全不會收集或傳送</strong>任何試用期或裝置識別碼資料。</p>
+
+  <h2>3. 憑證與掛載設定的本機儲存</h2>
+  <p>您的雲端存取權杖（Access Token）與掛載設定皆儲存於裝置本機的 Android DataStore Preferences 中，除您主動選擇連結的官方雲端／網路服務端點外，絕不會傳送至 Firebase 或任何其他第三方伺服器。</p>
+
+  <h2>4. 選用之診斷與錯誤記錄</h2>
+  <p>錯誤記錄僅保存於您的裝置本機，且會自動遮蔽檔案路徑、URI、網址與電子郵件，不包含任何檔案清單、檔案內容、帳號或密碼。只有在您主動點選「寄送 Log（Gmail）」並於郵件中確認寄出時，才會傳送給開發者用於除錯。</p>
+
+  <h2>5. Google API 服務使用者資料政策</h2>
+  <p>DX檔案管理器對從 Google API 取得之資訊的使用與傳輸，完全遵守《Google API 服務使用者資料政策》（Google API Services User Data Policy），包括「有限使用（Limited Use）」規範。</p>
+
+  <h2>6. 聯絡方式</h2>
+  <p>如有任何隱私權疑問或協助需求，請聯絡：<a href="mailto:dx9901mk5@gmail.com">dx9901mk5@gmail.com</a>，或造訪 <a href="https://github.com/dx9901mk5/DX-File-Manager">https://github.com/dx9901mk5/DX-File-Manager</a>。</p>
+
+  <hr />
+
   <h1>Privacy Policy — DX File Manager (DX檔案管理器)</h1>
-  <p>Last updated: 2026-11-16</p>
-  <h2>1. Data Collection &amp; Usage</h2>
-  <p>DX File Manager operates entirely on your local device. When you choose to connect a cloud storage account such as Google Drive, the app requests OAuth 2.0 authorization solely to list, upload, download, copy, move, rename, or delete files that you explicitly manage inside the app.</p>
-  <h2>2. Local Storage of Credentials</h2>
-  <p>Access tokens and mount configurations are stored locally on your device using Android DataStore Preferences and are never transmitted to any third-party server other than the official API endpoints of the cloud service you selected.</p>
-  <h2>3. Google API Services User Data Policy</h2>
+  <p>Last updated: 2026-12-28</p>
+
+  <h2>1. Data Operation &amp; Usage</h2>
+  <p>DX File Manager performs file management primarily on your local device. When you choose to connect a cloud storage account such as Google Drive, the app requests OAuth 2.0 authorization solely to list, upload, download, copy, move, rename, or delete files that you explicitly manage inside the app.</p>
+
+  <h2>2. Trial Period Verification &amp; Fraud Prevention (Google Play Edition Only)</h2>
+  <p>To prevent abuse or repeated resets of the 7-day free trial upon reinstallation or clearing app data, the <strong>Google Play edition (<code>com.dx9901mk5.filemanager</code>)</strong> computes a one-way salted SHA-256 hash of your Android device identifier (<code>ANDROID_ID</code>) locally on the device and stores only that irreversible hash together with a server-generated first-launch timestamp (<code>firstLaunchAt</code>) in Google Cloud Firestore, using <strong>Firebase Anonymous Authentication</strong> (no Google sign-in required) and <strong>Firebase App Check (Google Play Integrity API)</strong>.</p>
+  <p>We do <strong>not</strong> collect, transmit, or store your raw <code>ANDROID_ID</code>, Google account, email, name, IMEI, hardware serial number, file names, or file contents on Firebase. This hashed record is transmitted over encrypted HTTPS/TLS connections, is used strictly for app functionality, security, and fraud prevention (trial eligibility verification), is never used for advertising or cross-app tracking, and is never shared with third parties for marketing.</p>
+  <p>The <strong>GitHub / <code>full</code> edition (<code>com.dx9901mk5.filemanager.github</code>) and the <code>DX_Helper</code> companion plugin</strong> do not include the Firebase SDK and do <strong>not</strong> collect or transmit any trial-period or device identifier data.</p>
+
+  <h2>3. Local Storage of Credentials</h2>
+  <p>Cloud access tokens and mount configurations are stored locally on your device using Android DataStore Preferences and are never transmitted to Firebase or any third-party server other than the official API endpoints of the cloud or network service you explicitly selected.</p>
+
+  <h2>4. Optional Diagnostic Error Logs</h2>
+  <p>Diagnostic error logs are stored locally on your device with file paths, URIs, URLs, and email addresses automatically masked, and never include file lists, file contents, accounts, or passwords. They are only sent to the developer if you explicitly tap "Send Log (Gmail)" and choose to send the email.</p>
+
+  <h2>5. Google API Services User Data Policy</h2>
   <p>DX File Manager's use and transfer of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
-  <h2>4. Contact</h2>
+
+  <h2>6. Contact</h2>
   <p>For questions or support, please contact: <a href="mailto:dx9901mk5@gmail.com">dx9901mk5@gmail.com</a> or visit <a href="https://github.com/dx9901mk5/DX-File-Manager">https://github.com/dx9901mk5/DX-File-Manager</a>.</p>
 </body>
 </html>
