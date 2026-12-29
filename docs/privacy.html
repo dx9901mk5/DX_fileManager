@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy / 隱私權政策 - DX File Manager</title>
+  <title>Privacy Policy / 隱私權政策 - DX File Manager (DX_fileManager)</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.7; background: #0b0b0b; color: #f5f5f5; }
     h1, h2 { color: #ffc83d; }
@@ -13,52 +13,74 @@
   </style>
 </head>
 <body>
-  <h1>隱私權政策 — DX檔案管理器（DX File Manager）</h1>
-  <p>最後更新日期：2026-12-28</p>
+  <h1>隱私權政策 — DX檔案管理器（DX File Manager (DX_fileManager)）</h1>
+  <p>最後更新日期：2026-12-29</p>
 
   <h2>1. 資料運作與使用原則</h2>
-  <p>DX檔案管理器主要於您的裝置本機執行檔案管理功能。當您主動連結 Google 雲端硬碟（Google Drive）等雲端儲存服務時，本應用程式僅會請求必要的 OAuth 2.0 授權，用於在應用程式內依您的操作列出、上傳、下載、複製、移動、重新命名或刪除檔案。</p>
+  <p>DX檔案管理器主要於您的裝置本機執行檔案管理功能。當您主動連結 Google 雲端硬碟（Google Drive）等雲端儲存或網路服務時，本應用程式僅會請求必要的授權或憑證，用於在應用程式內依您的操作列出、上傳、下載、複製、移動、重新命名或刪除檔案。</p>
 
-  <h2>2. 試用期驗證與防濫用機制（僅限 Google Play 版）</h2>
-  <p>為防止透過解除安裝重裝或清除應用程式資料重複計算 7 天免費試用期，<strong>Google Play 版（<code>com.dx9901mk5.filemanager</code>）</strong>會於本機將 Android 裝置識別碼（<code>ANDROID_ID</code>）加鹽計算為不可逆的 SHA-256 雜湊值，並透過 <strong>Firebase 匿名登入（Firebase Anonymous Authentication，免登入 Google 帳號）</strong>與 <strong>Firebase App Check（Google Play Integrity API）</strong>，僅將該雜湊值與伺服器產生的首次啟動時間戳（<code>firstLaunchAt</code>）經由 HTTPS/TLS 加密傳輸並儲存於 Google Cloud Firestore。</p>
+  <h2>2. 試用期驗證、防濫用與 Google Play 服務（僅限 Google Play 版）</h2>
+  <p>為防止透過解除安裝重裝或清除應用程式資料重複計算 7 天免費試用期，<strong>Google Play 版（<code>com.dx9901mk5.filemanager</code>）</strong>會於本機將 Android 裝置識別碼（<code>ANDROID_ID</code>）加鹽計算為不可逆的 SHA-256 雜湊值作為文件 ID，並透過 <strong>Firebase 匿名登入（Firebase Anonymous Authentication，免登入 Google 帳號）</strong>與 <strong>Firebase App Check（Google Play Integrity API）</strong>，僅將伺服器產生的首次啟動時間戳（<code>firstLaunchAt</code>）與資料格式版本（<code>schemaVersion</code>）經由 HTTPS/TLS 加密傳輸並儲存於 Google Cloud Firestore 的 <code>trialRecords</code> 集合。</p>
   <p>上述機制<strong>不會</strong>收集、傳送或儲存您的原始 <code>ANDROID_ID</code>、Google 帳號、電子郵件、姓名、IMEI、硬體序號、檔案清單或檔案內容。該筆雜湊資料僅用於應用程式功能、安全性與防止詐欺（驗證試用期資格），絕不用於廣告或跨應用程式追蹤，亦不會分享給第三方作行銷用途。</p>
-  <p><strong>GitHub／<code>full</code> 版（<code>com.dx9901mk5.filemanager.github</code>）與輔助外掛 <code>DX_Helper</code></strong> 不包含 Firebase SDK，<strong>完全不會收集或傳送</strong>任何試用期或裝置識別碼資料。</p>
+  <p><strong>保存期限與刪除要求：</strong>雲端試用紀錄（<code>trialRecords</code>）為防止重複試用而持續保存，服務停止後刪除。如需申請刪除該筆雲端試用紀錄，請來信至 <a href="mailto:dx9901mk5@gmail.com">dx9901mk5@gmail.com</a>。由於該紀錄僅含不可逆雜湊值、不含帳號或聯絡資訊，開發者無法直接依帳號或信箱查得對應紀錄，處理時可能需要您協助比對才能找到；若無法比對辨識，則可能無法定位該筆紀錄。</p>
+  <p><strong>Google Play 帳務與應用程式內評價：</strong>Google Play 版使用 <strong>Google Play Billing</strong> 處理一次性應用程式內購買、商品價格查詢與購買紀錄恢復，付款流程與訂單資料皆由 Google Play 依其隱私權政策處理，本應用程式不收集或儲存您的信用卡或付款資訊，僅於本機記錄授權狀態（<code>dx_pro_license_prefs</code>）。Google Play 版亦使用 <strong>Google Play In-App Review</strong>，在本機記錄安裝天數、操作次數與上次提示時間（<code>dx_in_app_review_prefs</code>），符合條件時呼叫 Google Play 原生評價視窗，評價提交由 Google Play 處理。</p>
+  <p><strong>GitHub／<code>full</code> 版（<code>com.dx9901mk5.filemanager.github</code>）與輔助外掛 <code>DX_Helper</code>（<code>com.dx9901mk5.filemanager.shizukuplugin</code>）</strong>不包含 Firebase、Google Play Billing 或 Google Play In-App Review SDK，<strong>完全不會收集或傳送</strong>任何試用期或裝置識別碼資料。</p>
 
-  <h2>3. 憑證與掛載設定的本機儲存</h2>
-  <p>您的雲端存取權杖（Access Token）與掛載設定皆儲存於裝置本機的 Android DataStore Preferences 中，除您主動選擇連結的官方雲端／網路服務端點外，絕不會傳送至 Firebase 或任何其他第三方伺服器。</p>
+  <h2>3. 憑證與設定的本機儲存、系統備份與紀錄清除</h2>
+  <p>您的偏好設定、雲端存取權杖（Access Token）、網路／雲端掛載設定與自行填入的 AI API 金鑰皆儲存於裝置本機的 Android DataStore Preferences（<code>dx_file_manager_prefs</code>）；此外，雲端／網路掛載清單會同步保存一份本機備援於 SharedPreferences（<code>dx_cloud_mounts_backup</code>），以在主設定檔掛載資料遺失時自動還原。本應用程式不會將上述憑證或金鑰傳送至 Firebase 或開發者伺服器，僅會傳送至您主動選擇連結的官方雲端／網路端點或 AI 服務端點。</p>
+  <p>本應用程式的系統清單設定為 <code>android:allowBackup="true"</code>。若您的裝置已啟用 Android 系統自動備份或換機移轉，Android 系統可能會將上述本機偏好與備援設定檔納入系統備份並於重裝時還原。</p>
+  <p><strong>本機紀錄清除方式：</strong>您可於應用程式內移除個別雲端掛載、登出／清除 AI API 金鑰或清除錯誤記錄；亦可至 Android 系統設定中「清除儲存空間／清除資料」或解除安裝本應用程式，以刪除裝置上的本機設定與快取（如裝置啟用 Android 系統備份，請一併於系統備份設定中管理；另清除本機資料不會重置 Google Play 版於 Firestore 的試用期紀錄）。</p>
 
-  <h2>4. 選用之診斷與錯誤記錄</h2>
-  <p>錯誤記錄僅保存於您的裝置本機，且會自動遮蔽檔案路徑、URI、網址與電子郵件，不包含任何檔案清單、檔案內容、帳號或密碼。只有在您主動點選「寄送 Log（Gmail）」並於郵件中確認寄出時，才會傳送給開發者用於除錯。</p>
+  <h2>4. 選用之 AI 檔案分析與整理功能</h2>
+  <p>當您主動使用「AI 檔案分析與整理」並填入您自行申請的第三方 AI API 金鑰（支援 Gemini、DeepSeek、OpenAI GPT、Claude、Grok）時，本應用程式會將您目前開啟的<strong>目錄路徑、該目錄下最多 150 筆項目名稱與類型／檔案大小、您輸入的提示詞</strong>，以及所選模型、思考模式與介面語言設定，直接傳送至您選擇的 AI 服務商 API 端點以取得分析與整理建議。此功能<strong>不會</strong>上傳您的實際檔案內容；傳送至第三方 AI 服務商的資料將受該服務商的隱私權政策規範。若您使用「本機智慧整理（免金鑰）」，所有分類皆於裝置本機完成，不經網路傳輸。</p>
 
-  <h2>5. Google API 服務使用者資料政策</h2>
+  <h2>5. 版本更新檢查（僅限 GitHub／<code>full</code> 版與 <code>DX_Helper</code>）</h2>
+  <p><strong>GitHub／<code>full</code> 版</strong>於「設定與關於我」中提供手動檢查更新按鈕，點選後會連線至 GitHub Releases API（<code>https://api.github.com/repos/dx9901mk5/DX_fileManager/releases/latest</code>）及公開的 Google 雲端硬碟正式版發布資料夾（<code>drive.google.com</code>／<code>drive.usercontent.google.com</code>）以檢查最新版本並下載 APK。<strong>Google Play 版</strong>不執行上述更新檢查連線，僅提供開啟 Google Play 商店頁面的按鈕。另獨立安裝的輔助外掛 <strong><code>DX_Helper</code></strong> 於開啟時及手動檢查時，會連線至 GitHub Releases API 檢查外掛更新並下載新版 APK。上述更新檢查均不會傳送您的帳號或裝置識別碼。</p>
+
+  <h2>6. 選用之診斷與錯誤記錄</h2>
+  <p>診斷與錯誤記錄（預設開啟，您可隨時於設定中關閉或清除）僅保存於裝置本機的應用程式私有資料夾（最多保留 10 筆檔案），包含當機與非致命錯誤的類型、時間、發生位置與錯誤堆疊，以及產生報告時附加的技術資訊：應用程式版本／版本類型／<code>targetSdk</code>、Android 版本與系統版本號、裝置製造商／品牌／型號、螢幕解析度與密度、所有檔案存取權限狀態、<code>DX_Helper</code> 外掛安裝版本、自由視窗／子母畫面系統功能支援狀態與記錄筆數。</p>
+  <p>錯誤記錄寫入前會自動遮蔽檔案路徑與 URI（如 <code>content://</code>、<code>file://</code>、<code>/storage/</code> 等）、HTTP/HTTPS 網址與電子郵件地址；本功能不會刻意收集檔案清單、檔案內容、帳號、密碼或 OAuth 權杖。記錄不會自動上傳，僅在您主動於設定點選「寄送 Log（Gmail）」檢視內容後確認寄出，或於當機提示中選擇寄送並於郵件應用程式內確認送出時，才會透過電子郵件傳送給開發者用於除錯。</p>
+
+  <h2>7. Google API 服務使用者資料政策</h2>
   <p>DX檔案管理器對從 Google API 取得之資訊的使用與傳輸，完全遵守《Google API 服務使用者資料政策》（Google API Services User Data Policy），包括「有限使用（Limited Use）」規範。</p>
 
-  <h2>6. 聯絡方式</h2>
-  <p>如有任何隱私權疑問或協助需求，請聯絡：<a href="mailto:dx9901mk5@gmail.com">dx9901mk5@gmail.com</a>，或造訪 <a href="https://github.com/dx9901mk5/DX-File-Manager">https://github.com/dx9901mk5/DX-File-Manager</a>。</p>
+  <h2>8. 聯絡方式</h2>
+  <p>如有任何隱私權疑問、刪除請求或協助需求，請聯絡：<a href="mailto:dx9901mk5@gmail.com">dx9901mk5@gmail.com</a>，或造訪 <a href="https://github.com/dx9901mk5/DX_fileManager">https://github.com/dx9901mk5/DX_fileManager</a>。</p>
 
   <hr />
 
-  <h1>Privacy Policy — DX File Manager (DX檔案管理器)</h1>
-  <p>Last updated: 2026-12-28</p>
+  <h1>Privacy Policy — DX File Manager (DX_fileManager)</h1>
+  <p>Last updated: 2026-12-29</p>
 
   <h2>1. Data Operation &amp; Usage</h2>
-  <p>DX File Manager performs file management primarily on your local device. When you choose to connect a cloud storage account such as Google Drive, the app requests OAuth 2.0 authorization solely to list, upload, download, copy, move, rename, or delete files that you explicitly manage inside the app.</p>
+  <p>DX File Manager (DX_fileManager) performs file management primarily on your local device. When you choose to connect a cloud storage or network service such as Google Drive, the app requests only the necessary authorization or credentials to list, upload, download, copy, move, rename, or delete files that you explicitly manage inside the app.</p>
 
-  <h2>2. Trial Period Verification &amp; Fraud Prevention (Google Play Edition Only)</h2>
-  <p>To prevent abuse or repeated resets of the 7-day free trial upon reinstallation or clearing app data, the <strong>Google Play edition (<code>com.dx9901mk5.filemanager</code>)</strong> computes a one-way salted SHA-256 hash of your Android device identifier (<code>ANDROID_ID</code>) locally on the device and stores only that irreversible hash together with a server-generated first-launch timestamp (<code>firstLaunchAt</code>) in Google Cloud Firestore, using <strong>Firebase Anonymous Authentication</strong> (no Google sign-in required) and <strong>Firebase App Check (Google Play Integrity API)</strong>.</p>
-  <p>We do <strong>not</strong> collect, transmit, or store your raw <code>ANDROID_ID</code>, Google account, email, name, IMEI, hardware serial number, file names, or file contents on Firebase. This hashed record is transmitted over encrypted HTTPS/TLS connections, is used strictly for app functionality, security, and fraud prevention (trial eligibility verification), is never used for advertising or cross-app tracking, and is never shared with third parties for marketing.</p>
-  <p>The <strong>GitHub / <code>full</code> edition (<code>com.dx9901mk5.filemanager.github</code>) and the <code>DX_Helper</code> companion plugin</strong> do not include the Firebase SDK and do <strong>not</strong> collect or transmit any trial-period or device identifier data.</p>
+  <h2>2. Trial Period Verification, Fraud Prevention &amp; Google Play Services (Google Play Edition Only)</h2>
+  <p>To prevent abuse or repeated resets of the 7-day free trial upon reinstallation or clearing app data, the <strong>Google Play edition (<code>com.dx9901mk5.filemanager</code>)</strong> computes a one-way salted SHA-256 hash of your Android device identifier (<code>ANDROID_ID</code>) locally on the device as the document ID, and stores only a server-generated first-launch timestamp (<code>firstLaunchAt</code>) and a schema version field (<code>schemaVersion</code>) in the <code>trialRecords</code> collection on Google Cloud Firestore over encrypted HTTPS/TLS connections, using <strong>Firebase Anonymous Authentication</strong> (no Google sign-in required) and <strong>Firebase App Check (Google Play Integrity API)</strong>.</p>
+  <p>We do <strong>not</strong> collect, transmit, or store your raw <code>ANDROID_ID</code>, Google account, email, name, IMEI, hardware serial number, file names, or file contents on Firebase. This hashed record is used strictly for app functionality, security, and fraud prevention (trial eligibility verification), is never used for advertising or cross-app tracking, and is never shared with third parties for marketing.</p>
+  <p><strong>Retention &amp; Deletion Requests:</strong> Cloud trial records (<code>trialRecords</code>) are retained continuously to prevent repeated trials and deleted when the service is discontinued. To request deletion of a cloud trial record, please email <a href="mailto:dx9901mk5@gmail.com">dx9901mk5@gmail.com</a>. Because these records contain only an irreversible hash and no account or contact information, we cannot look up a record directly by account or email; your assistance in matching the record may be required, and we cannot guarantee locating a record that cannot be matched.</p>
+  <p><strong>Google Play Billing &amp; In-App Review:</strong> The Google Play edition uses <strong>Google Play Billing</strong> for one-time in-app purchases, product price queries, and purchase restoration. Payment processing and purchase records are handled by Google Play under Google's Privacy Policy; this app does not collect or store credit card or payment details and only caches the resulting license tier locally (<code>dx_pro_license_prefs</code>). The Google Play edition also uses the <strong>Google Play In-App Review</strong> API, tracking local install age, positive action count, and last prompt timestamp locally (<code>dx_in_app_review_prefs</code>) to trigger Google Play's native review dialog; review submission is handled by Google Play.</p>
+  <p>The <strong>GitHub / <code>full</code> edition (<code>com.dx9901mk5.filemanager.github</code>) and the <code>DX_Helper</code> companion plugin (<code>com.dx9901mk5.filemanager.shizukuplugin</code>)</strong> do not include the Firebase, Google Play Billing, or Google Play In-App Review SDKs and do <strong>not</strong> collect or transmit any trial-period or device identifier data.</p>
 
-  <h2>3. Local Storage of Credentials</h2>
-  <p>Cloud access tokens and mount configurations are stored locally on your device using Android DataStore Preferences and are never transmitted to Firebase or any third-party server other than the official API endpoints of the cloud or network service you explicitly selected.</p>
+  <h2>3. Local Storage of Credentials, System Backup &amp; Clearing Local Data</h2>
+  <p>App preferences, cloud access tokens, network/cloud mount configurations, and user-entered AI API keys are stored locally on your device in Android DataStore Preferences (<code>dx_file_manager_prefs</code>). In addition, a local backup copy of your cloud/network mount configurations is saved in Android SharedPreferences (<code>dx_cloud_mounts_backup</code>) so mounts can be automatically restored if the primary settings file loses them. The app itself never transmits these credentials or keys to Firebase or developer servers; they are sent only to the official cloud/network endpoints or AI service endpoints you explicitly choose to connect to.</p>
+  <p>This app sets <code>android:allowBackup="true"</code> in its Android manifest. If Android Auto Backup or device-to-device transfer is enabled on your device, Android's system backup may back up these local preference and backup files and restore them upon reinstallation.</p>
+  <p><strong>Clearing Local Records:</strong> You can remove individual cloud mounts, clear saved AI API keys, or clear diagnostic logs inside the app, or clear all local app data via Android System Settings ("Clear storage" / "Clear data") or by uninstalling the app (if Android system backup is enabled, manage it in your device's system backup settings; clearing local data does not reset the cloud trial timestamp stored in Firestore for the Google Play edition).</p>
 
-  <h2>4. Optional Diagnostic Error Logs</h2>
-  <p>Diagnostic error logs are stored locally on your device with file paths, URIs, URLs, and email addresses automatically masked, and never include file lists, file contents, accounts, or passwords. They are only sent to the developer if you explicitly tap "Send Log (Gmail)" and choose to send the email.</p>
+  <h2>4. Optional AI File Analysis &amp; Organization</h2>
+  <p>When you explicitly use the AI File Assistant and provide your own third-party AI API key (supporting Gemini, DeepSeek, OpenAI GPT, Claude, or Grok), the app sends the <strong>current directory path, up to 150 item names with their type and file size, your prompt</strong>, and your selected model, thinking setting, and UI language directly to the API endpoint of the AI provider you chose. Actual file contents are <strong>not</strong> uploaded. Data sent to third-party AI providers is governed by the respective provider's privacy policy. If you use "Offline Smart Organize" (no API key), classification runs entirely on-device without network transmission.</p>
 
-  <h2>5. Google API Services User Data Policy</h2>
-  <p>DX File Manager's use and transfer of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+  <h2>5. Update Checks (GitHub / <code>full</code> Edition &amp; <code>DX_Helper</code> Only)</h2>
+  <p>The <strong>GitHub / <code>full</code> edition</strong> includes manual update check buttons in Settings &amp; About that connect to the GitHub Releases API (<code>https://api.github.com/repos/dx9901mk5/DX_fileManager/releases/latest</code>) and a public Google Drive release folder (<code>drive.google.com</code> / <code>drive.usercontent.google.com</code>) to check for newer versions and download the APK. The <strong>Google Play edition</strong> does not perform these update check requests and instead links to Google Play Store. The separately installed <strong><code>DX_Helper</code></strong> companion plugin connects to the GitHub Releases API on launch and when manually triggered to check for and download plugin APK updates. None of these update checks transmit user accounts or device identifiers.</p>
 
-  <h2>6. Contact</h2>
-  <p>For questions or support, please contact: <a href="mailto:dx9901mk5@gmail.com">dx9901mk5@gmail.com</a> or visit <a href="https://github.com/dx9901mk5/DX-File-Manager">https://github.com/dx9901mk5/DX-File-Manager</a>.</p>
+  <h2>6. Optional Diagnostic Error Logs</h2>
+  <p>Diagnostic error logging (enabled by default; can be turned off or cleared anytime in Settings) stores crash and non-fatal error logs locally in the app's private storage (up to 10 files), including error type, timestamp, location, and stack trace. When a diagnostic report is generated, it also includes technical metadata: app version/edition/<code>targetSdk</code>, Android version and build display, device manufacturer/brand/model, screen resolution and density, all-files access permission status, installed <code>DX_Helper</code> version, freeform/PiP system feature flags, and log count.</p>
+  <p>Before writing logs, file paths and URIs (such as <code>content://</code>, <code>file://</code>, <code>/storage/</code>), HTTP/HTTPS URLs, and email addresses are automatically masked; this feature does not intentionally collect file lists, file contents, accounts, passwords, or OAuth tokens. Logs are never uploaded automatically and are sent to the developer only if you explicitly preview and choose to send them via Gmail / your email app from Settings or the post-crash prompt.</p>
+
+  <h2>7. Google API Services User Data Policy</h2>
+  <p>DX File Manager (DX_fileManager)'s use and transfer of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+
+  <h2>8. Contact</h2>
+  <p>For privacy questions, deletion requests, or support, please contact: <a href="mailto:dx9901mk5@gmail.com">dx9901mk5@gmail.com</a> or visit <a href="https://github.com/dx9901mk5/DX_fileManager">https://github.com/dx9901mk5/DX_fileManager</a>.</p>
 </body>
 </html>
